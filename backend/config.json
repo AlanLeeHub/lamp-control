@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "lamp-control-stdio": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "cwd": ".",
+      "transport": "stdio"
+    }
+  }
+}
