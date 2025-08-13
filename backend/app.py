@@ -55,8 +55,10 @@ llm = ChatOllama(
 )
 
 # Path to store temporary audio files and lamp state
-AUDIO_DIR = "E:/PROJECTS/lamp-control/recordings"
-STATE_FILE = "E:\\PROJECTS\\lamp-control\\lamp_state\\state.json"
+current_dir = os.path.dirname(os.path.abspath(__file__))
+current_dir = os.path.dirname(current_dir)
+AUDIO_DIR = "\\".join([current_dir,'recordings'])   #"E:/PROJECTS/lamp-control/recordings"
+STATE_FILE = "\\".join([current_dir,'lamp_state','state.json'])  #E:\\PROJECTS\\lamp-control\\lamp_state\\state.json"
 
 if not os.path.exists(AUDIO_DIR):
     os.makedirs(AUDIO_DIR)
