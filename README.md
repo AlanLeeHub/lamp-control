@@ -6,8 +6,15 @@ A voice-activated smart lamp control system that uses speech recognition, natura
 
 ```
 lamp-control/
-├── app.py                      # Main Flask application
-├── mcp_server.py              # MCP server for lamp control tools
+├── backend/
+|          |——app.py                      # Main Flask application
+|          |—— mcp_server.py              # MCP server for lamp control tools
+|—— frontend/
+|          |——index.html
+|          |——script.js
+|          |——style.css
+|          |——lamp_off.png
+|          |——lamp_on.png
 ├── requirements.txt           # Python dependencies
 ├── README.md                  # This file
 ├── recordings/                # Temporary audio file storage
@@ -98,14 +105,99 @@ lamp-control/
 Create a `requirements.txt` file with these dependencies:
 
 ```txt
-Flask==2.3.3
-faster-whisper==0.10.0
-langchain-ollama==0.1.0
-langchain-mcp-adapters==0.1.0
+aiohappyeyeballs==2.6.1
+aiohttp==3.12.15
+aiosignal==1.4.0
+annotated-types==0.7.0
+anyio==4.10.0
+asgiref==3.9.1
+async-timeout==4.0.3
+attrs==25.3.0
+av==12.3.0
+blinker==1.9.0
+certifi==2025.8.3
+cffi==1.17.1
+charset-normalizer==3.4.3
+click==8.2.1
+colorama==0.4.6
+coloredlogs==15.0.1
+ctranslate2==4.6.0
+exceptiongroup==1.3.0
+faster-whisper==1.0.3
 fastmcp==0.2.0
-asyncio-extras==1.3.2
-aiofiles==23.2.1
-requests==2.31.0
+filelock==3.18.0
+flask==3.0.3
+flask-cors==6.0.1
+flatbuffers==25.2.10
+frozenlist==1.7.0
+fsspec==2025.7.0
+greenlet==3.2.4
+h11==0.16.0
+hf-xet==1.1.7
+httpcore==1.0.9
+httpx==0.27.2
+httpx-sse==0.4.1
+huggingface-hub==0.34.4
+humanfriendly==10.0
+idna==3.10
+itsdangerous==2.2.0
+jinja2==3.1.6
+jsonpatch==1.33
+jsonpointer==3.0.0
+jsonschema==4.25.0
+jsonschema-specifications==2025.4.1
+langchain==0.3.3
+langchain-core==0.3.63
+langchain-mcp-adapters==0.1.0
+langchain-ollama==0.2.0
+langchain-text-splitters==0.3.8
+langsmith==0.1.147
+markdown-it-py==4.0.0
+markupsafe==3.0.2
+mcp==1.12.4
+mdurl==0.1.2
+mpmath==1.3.0
+multidict==6.6.4
+numpy==1.26.4
+ollama==0.3.3
+onnxruntime==1.22.1
+orjson==3.11.1
+packaging==24.2
+propcache==0.3.2
+protobuf==6.31.1
+pycparser==2.22
+pydantic==2.11.7
+pydantic-core==2.33.2
+pydantic-settings==2.10.1
+pygments==2.19.2
+pyreadline3==3.5.4
+python-dotenv==1.1.1
+python-multipart==0.0.20
+pywin32==311
+pyyaml==6.0.2
+referencing==0.36.2
+requests==2.32.4
+requests-toolbelt==1.0.0
+rich==14.1.0
+rpds-py==0.27.0
+setuptools==80.9.0
+shellingham==1.5.4
+sniffio==1.3.1
+soundfile==0.12.1
+sqlalchemy==2.0.43
+sse-starlette==3.0.2
+starlette==0.47.2
+sympy==1.14.0
+tenacity==8.5.0
+tokenizers==0.21.4
+tqdm==4.67.1
+typer==0.16.0
+typing-extensions==4.14.1
+typing-inspection==0.4.1
+urllib3==2.5.0
+uvicorn==0.35.0
+werkzeug==3.1.3
+yarl==1.20.1
 ```
 
 ## 🖥️ Usage
@@ -119,7 +211,11 @@ requests==2.31.0
 
 2. **Run the Flask application**
    ```bash
-   python app.py
+   Please in frontend dir to run http.server:
+   lamp-control\frontend>python -m http.server  8000
+   
+   You MUST be in the backend dir to ru app.y
+   uv run app.py
    ```
 
 3. **Application will be available at**: `http://localhost:5000`
